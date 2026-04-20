@@ -1,0 +1,31 @@
+{
+  "name": "cc-phone-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "iPhone bridge for monitoring and replying to Claude Code sessions running on a MacBook.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch server/index.ts",
+    "start": "node --enable-source-maps dist/server/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "install-hooks": "bash scripts/install-hooks.sh",
+    "start-claude": "bash scripts/start-claude.sh",
+    "tailscale-serve": "bash scripts/tailscale-serve.sh"
+  },
+  "dependencies": {
+    "@fastify/static": "^7.0.4",
+    "@fastify/websocket": "^10.0.1",
+    "better-sqlite3": "^11.3.0",
+    "fastify": "^4.28.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.10",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  }
+}
